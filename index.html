@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Resultados Lendera - Abril 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- SVG Icons from Lucide -->
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <img src="https://raw.githubusercontent.com/ulises-creator/Lendera/main/Logo%20Lendera%20Crowdlending-02_2.png" alt="Lendera" class="h-14 sm:h-16 object-contain" crossorigin="anonymous">
+                <div class="flex items-center gap-4">
+                    <span class="text-sm font-medium text-slate-500 hidden sm:block">Reporte de Resultados Abril 2026</span>
+                    <button onclick="downloadHTML()" class="flex items-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-lg transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        Descargar HTML
+                    </button>
+                    <img src="https://raw.githubusercontent.com/ulises-creator/wespeak/main/Recurso%204%404x.png" alt="We Speak" class="h-8 object-contain" crossorigin="anonymous">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+        <!-- Title -->
+        <div class="text-center max-w-3xl mx-auto duration-700">
+            <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+                Reporte de Resultados <span class="text-red-600">Lendera</span>
+            </h1>
+            <p class="mt-4 text-lg text-slate-600 font-medium">
+                Resumen de proyectos ejecutados en Abril y análisis de rendimiento en redes sociales
+            </p>
+        </div>
+
+        <!-- Indicadores de Plataforma -->
+        <section>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="p-2 bg-red-100 rounded-lg">
+                    <svg class="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Indicadores de Plataforma (Acumulado 2026)</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Registros vs Activados -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col h-[320px]">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <h3 class="font-semibold text-slate-900">Registros vs Activados</h3>
+                    </div>
+                    <div class="flex-grow relative">
+                        <canvas id="chartRegistrosActivados"></canvas>
+                    </div>
+                </div>
+
+                <!-- Monto Invertido vs Proyectos -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col h-[320px]">
+                    <div class="flex items-center gap-2 mb-4">
+                        <svg class="w-5 h-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h3 class="font-semibold text-slate-900">Monto Invertido vs Proyectos Publicados</h3>
+                    </div>
+                    <div class="flex-grow relative">
+                        <canvas id="chartMontoProyectos"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyectos Abril -->
+        <section>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="p-2 bg-red-100 rounded-lg">
+                    <svg class="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Proyectos Ejecutados en Abril</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <svg class="w-16 h-16 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 relative z-10">Actualización Pantallas</h3>
+                    <p class="mt-2 text-slate-600 leading-relaxed relative z-10">Implementación de pantallas en el proceso de registro de inversionistas para mejorar UX.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 hover:shadow-md transition-shadow relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <svg class="w-16 h-16 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-900 relative z-10">Guía Lendera</h3>
+                    <p class="mt-2 text-slate-600 leading-relaxed relative z-10">Se trabajaron 3 imágenes (Guía Lendera, Educación Financiera & Tips de Inversión) para hacer el envío automático cada que un inversionista se registre en la plataforma.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TikTok section -->
+        <section>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="p-2 bg-red-100 rounded-lg text-red-600 font-bold font-serif italic text-xl w-10 h-10 flex items-center justify-center">
+                    t
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Publicaciones Destacadas (TikTok)</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="w-full bg-black rounded-2xl overflow-hidden shadow-sm border border-slate-100 relative aspect-[9/16]">
+                    <iframe src="https://www.tiktok.com/embed/v2/7634315860068338951?lang=es" class="absolute inset-0 w-full h-full" frameborder="0" allowfullscreen scrolling="no" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                </div>
+                <div class="w-full bg-black rounded-2xl overflow-hidden shadow-sm border border-slate-100 relative aspect-[9/16]">
+                    <iframe src="https://www.tiktok.com/embed/v2/7628768900926262535?lang=es" class="absolute inset-0 w-full h-full" frameborder="0" allowfullscreen scrolling="no" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                </div>
+                <div class="w-full bg-black rounded-2xl overflow-hidden shadow-sm border border-slate-100 relative aspect-[9/16]">
+                    <iframe src="https://www.tiktok.com/embed/v2/7629430994243734792?lang=es" class="absolute inset-0 w-full h-full" frameborder="0" allowfullscreen scrolling="no" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Instagram section -->
+        <section>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="p-2 bg-pink-100 rounded-lg text-pink-600 flex items-center justify-center w-10 h-10">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Publicaciones Destacadas (Instagram)</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="w-full bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 relative aspect-[9/16]">
+                    <iframe src="https://www.instagram.com/p/DXIdnOLjKgg/embed" class="absolute inset-0 w-full h-full" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                </div>
+                <div class="w-full bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 relative aspect-[9/16]">
+                    <iframe src="https://www.instagram.com/reel/DW2YuidhhIa/embed" class="absolute inset-0 w-full h-full" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                </div>
+                <div class="w-full bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 relative aspect-[9/16]">
+                    <iframe src="https://www.instagram.com/reel/DXiC8o8icdG/embed" class="absolute inset-0 w-full h-full" frameborder="0" scrolling="no" allowtransparency="true"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="p-2 bg-red-100 rounded-lg">
+                    <svg class="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Resultados Semanales (Abril)</h2>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h3 class="text-lg font-semibold mb-6">Visualizaciones e Interacciones por Semana</h3>
+                <div class="h-96">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Section -->
+        <section>
+            <div class="flex items-center gap-3 mb-8">
+                <div class="p-2 bg-red-100 rounded-lg">
+                    <svg class="w-6 h-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-900">Análisis de Rendimiento</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100 flex flex-col">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-red-100 text-red-600 text-sm">1</span>
+                        Resumen General & Rendimiento por Plataforma
+                    </h3>
+                    <p class="text-slate-600 mb-6 flex-grow leading-relaxed">
+                        Durante abril, se consumió el contenido de Lendera de forma diferente según la red social. TikTok es el principal <strong>motor de alcance masivo</strong>, mientras que Instagram funciona como un <strong>canal más de nicho y de educación financiera</strong>, con un alcance más moderado.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                            <span class="font-medium text-slate-900">TikTok (6 posts)</span>
+                            <div class="text-right"><div class="font-bold text-slate-900">965</div><div class="text-xs text-slate-500">vistas prom.</div></div>
+                            <div class="text-right"><div class="font-bold text-slate-900">14.0</div><div class="text-xs text-slate-500">int. prom.</div></div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 bg-slate-50 rounded-xl">
+                            <span class="font-medium text-slate-900">Instagram (12 posts)</span>
+                            <div class="text-right"><div class="font-bold text-slate-900">160</div><div class="text-xs text-slate-500">vistas prom.</div></div>
+                            <div class="text-right"><div class="font-bold text-slate-900">3.9</div><div class="text-xs text-slate-500">int. prom.</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                    <h3 class="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-red-100 text-red-600 text-sm">2</span>
+                        Instagram vs TikTok
+                    </h3>
+                    <p class="text-slate-600 mb-8 leading-relaxed">
+                        Comparación directa del promedio de rendimiento alcanzado entre ambas plataformas durante el mes.
+                    </p>
+                    <div class="h-64">
+                        <canvas id="platformComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cards list -->
+            <div class="space-y-6 mt-8">
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-pink-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                        Instagram (El canal educativo)
+                    </h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li><strong>Formatos:</strong> El formato "Post" (imagen estática) es el más utilizado. El video del 07 de abril sobre "hábitos de una persona exitosa" logró 313 visualizaciones.</li>
+                        <li><strong>Interacción y Tráfico:</strong> Destaca el Carrusel del 26 de abril ("¿Y si la empresa NO PAGA?"), que generó 4 visitas al perfil, siendo muy efectivo para atraer tráfico.</li>
+                        <li><strong>Contenido Estrella:</strong> El post del 14 de abril sobre la "democratización financiera" obtuvo el mayor alcance con 324 visualizaciones.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-gray-900" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        TikTok (El motor de viralidad)
+                    </h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li><strong>Formatos:</strong> Las Imágenes estáticas o formato presentación tuvieron excelente rendimiento (ej. 14 de abril con 1,704 visualizaciones).</li>
+                        <li><strong>El Outlier Viral:</strong> Pico masivo con el Carrusel del 16 de abril ("Eres old, pero así de old. Versión películas") con 481 reacciones y 40,202 veces compartido.</li>
+                        <li><strong>Conversión:</strong> A pesar de las altas visualizaciones, la conversión a seguidores es mínima (solo 1 nuevo seguidor el 17 de abril).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recomendaciones Estrategicas -->
+        <section>
+            <div class="bg-red-600 rounded-2xl p-8 shadow-md text-white relative overflow-hidden">
+                <h3 class="text-2xl font-bold mb-8 flex items-center gap-3 relative z-10">
+                    <span class="flex items-center justify-center w-12 h-12 rounded-full bg-white text-red-600 text-lg shadow-sm">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </span>
+                    💡 Recomendaciones Estratégicas para Lendera
+                </h3>
+                <ul class="space-y-4 text-lg relative z-10">
+                    <li class="bg-red-700/40 hover:bg-red-700/60 transition-colors p-5 rounded-xl border border-red-500/30">
+                        <strong class="block text-xl mb-1">Aprovechar la Cultura Pop en TikTok</strong>
+                        <span class="text-red-100 text-base leading-relaxed">El éxito de "Eres old, pero así de old" demuestra que la audiencia responde increíblemente bien al entretenimiento nostálgico. Sigan creando paralelismos entre cultura pop y finanzas.</span>
+                    </li>
+                    <li class="bg-red-700/40 hover:bg-red-700/60 transition-colors p-5 rounded-xl border border-red-500/30">
+                        <strong class="block text-xl mb-1">Usar Carruseles en Instagram para Educar</strong>
+                        <span class="text-red-100 text-base leading-relaxed">Los carruseles demostraron ser el mejor formato para generar visitas al perfil en Instagram. Utilicen este formato para desglosar conceptos complejos y siempre incluyan un CTA fuerte al final.</span>
+                    </li>
+                    <li class="bg-red-700/40 hover:bg-red-700/60 transition-colors p-5 rounded-xl border border-red-500/30">
+                        <strong class="block text-xl mb-1">Reevaluar la Estrategia de Retención en TikTok</strong>
+                        <span class="text-red-100 text-base leading-relaxed">Tienen un alcance fantástico, pero no se traduce en seguidores. Incluyan ganchos al final de videos virales invitando a la gente a seguir la cuenta.</span>
+                    </li>
+                    <li class="bg-red-700/40 hover:bg-red-700/60 transition-colors p-5 rounded-xl border border-red-500/30">
+                        <strong class="block text-xl mb-1">Adaptar el Tono Educativo</strong>
+                        <span class="text-red-100 text-base leading-relaxed">El contenido puramente técnico tiene alcance limitado en IG. Intenten hacer ganchos iniciales (los primeros 3 segundos) mucho más provocativos o centrados en los "puntos de dolor" del usuario.</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="bg-white border-t border-slate-200 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-500 text-sm">
+            <p>Reporte generado para Lendera &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        function downloadHTML() {
+            // Get the HTML content, but clone it to remove the download button first
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'reporte-lendera.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        Chart.defaults.font.family = "'Inter', sans-serif";
+
+        const platformLabels = ['Enero', 'Febrero', 'Marzo', 'Abril'];
+        
+        // 1. Registros vs Activados
+        new Chart(document.getElementById('chartRegistrosActivados').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: platformLabels,
+                datasets: [
+                    {
+                        label: 'Registros',
+                        data: [69, 41, 48, 93],
+                        borderColor: '#1e293b',
+                        backgroundColor: 'rgba(30, 41, 59, 0.1)',
+                        fill: true,
+                        borderWidth: 2,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Activados',
+                        data: [16, 15, 7, 21],
+                        borderColor: '#dc2626',
+                        backgroundColor: 'rgba(220, 38, 38, 0.2)',
+                        fill: true,
+                        borderWidth: 2,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: { grid: { color: '#E2E8F0', drawBorder: false }, border: { display: false } }
+                },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 2. Monto Invertido vs Proyectos
+        new Chart(document.getElementById('chartMontoProyectos').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: platformLabels,
+                datasets: [
+                    {
+                        type: 'bar',
+                        label: 'Inversión',
+                        data: [11324122, 9376951, 6046900, 7858885],
+                        backgroundColor: '#15803d',
+                        borderRadius: { topLeft: 4, topRight: 4 },
+                        barPercentage: 0.5,
+                        yAxisID: 'y'
+                    },
+                    {
+                        type: 'line',
+                        label: 'Proyectos',
+                        data: [15, 5, 9, 6],
+                        borderColor: '#2563eb',
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#2563eb',
+                        tension: 0.4,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        grid: { color: '#E2E8F0', drawBorder: false },
+                        border: { display: false },
+                        ticks: {
+                            callback: function(value) {
+                                return value >= 1000000 ? '$' + (value / 1000000).toFixed(1) + 'M' : '$' + value;
+                            }
+                        }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        grid: { display: false },
+                        border: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) label += ': ';
+                                if (context.dataset.yAxisID === 'y') {
+                                    label += new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN', maximumFractionDigits: 0 }).format(context.raw);
+                                } else {
+                                    label += context.raw;
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // 3. Instagram vs TikTok (Horizontal Bar)
+        new Chart(document.getElementById('platformComparisonChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Visualizaciones Prom.', 'Interacciones Prom.'],
+                datasets: [
+                    {
+                        label: 'TikTok',
+                        data: [965, 14],
+                        backgroundColor: '#111827',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Instagram',
+                        data: [160, 3.9],
+                        backgroundColor: '#db2777',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { display: false, grid: { display: false } },
+                    y: { grid: { display: false }, border: { display: false } }
+                },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        // 4. Resultados Semanales
+        new Chart(document.getElementById('weeklyChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: ['Semana 1', 'Semana 2', 'Semana 3', 'Semana 4', 'Semana 5'],
+                datasets: [
+                    {
+                        label: 'Visualizaciones',
+                        data: [313, 2028, 2415, 1255, 1711],
+                        backgroundColor: '#dc2626',
+                        borderRadius: 4,
+                        yAxisID: 'y'
+                    },
+                    {
+                        label: 'Interacciones',
+                        data: [5, 19, 41, 37, 29],
+                        backgroundColor: '#1e293b',
+                        borderRadius: 4,
+                        yAxisID: 'y1'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    x: { grid: { display: false }, border: { display: false } },
+                    y: { type: 'linear', display: true, position: 'left', grid: { display: false }, border: { display: false } },
+                    y1: { type: 'linear', display: true, position: 'right', grid: { display: false }, border: { display: false } }
+                },
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    </script>
+</body>
+</html>
